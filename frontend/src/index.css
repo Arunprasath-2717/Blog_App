@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap');
+
+:root {
+  /* Neumorphic Light Theme Colors */
+  --bg-primary: #e0e5ec;
+  --text-primary: #334155;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  
+  --accent-primary: #4f46e5;
+  --accent-hover: #4338ca;
+  
+  --danger: #ef4444;
+  --success: #10b981;
+
+  /* Neumorphic Shadows */
+  /* Soft outward extrusion */
+  --shadow-extruded: 
+    9px 9px 16px rgb(163, 177, 198, 0.6), 
+    -9px -9px 16px rgba(255, 255, 255, 0.5);
+  
+  /* Harder outward extrusion (for buttons on hover) */
+  --shadow-extruded-hover: 
+    12px 12px 20px rgb(163, 177, 198, 0.7), 
+    -12px -12px 20px rgba(255, 255, 255, 0.6);
+
+  /* Indented shadow for inputs or active states */
+  --shadow-indented: 
+    inset 6px 6px 10px 0 rgba(163, 177, 198, 0.7),
+    inset -6px -6px 10px 0 rgba(255, 255, 255, 0.8);
+
+  /* Subtle indented shadow for active buttons */
+  --shadow-indented-btn: 
+    inset 4px 4px 8px rgba(163, 177, 198, 0.6),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease-in-out;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Typography Utility */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Layout Containers */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.page-wrapper {
+  padding-top: 6rem; /* Account for navbar */
+  min-height: calc(100vh - 80px);
+}
+
+/* Neumorphic UI Components */
+.neu-card {
+  background-color: var(--bg-primary);
+  border-radius: 20px;
+  box-shadow: var(--shadow-extruded);
+  transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.neu-card-interactive:hover {
+  box-shadow: var(--shadow-extruded-hover);
+  transform: translateY(-2px);
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.neu-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-primary);
+  border: none;
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  box-shadow: var(--shadow-indented);
+  transition: all var(--transition-smooth);
+}
+
+.neu-input:focus {
+  outline: none;
+  box-shadow: inset 8px 8px 12px 0 rgba(163, 177, 198, 0.8),
+              inset -8px -8px 12px 0 rgba(255, 255, 255, 0.9);
+}
+
+.neu-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-extruded);
+  transition: all var(--transition-fast);
+}
+
+.neu-btn:hover {
+  box-shadow: var(--shadow-extruded-hover);
+  transform: translateY(-1px);
+}
+
+.neu-btn:active {
+  box-shadow: var(--shadow-indented-btn);
+  transform: translateY(1px);
+}
+
+.neu-btn-primary {
+  color: var(--accent-primary);
+}
+
+.neu-btn-danger {
+  color: var(--danger);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Header/Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-primary);
+  box-shadow: 0 4px 15px -10px rgba(163, 177, 198, 0.6);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -1px;
+}
+
+.navbar-brand span {
+  color: var(--accent-primary);
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* Layout Utilities */
+.grid { display: grid; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
